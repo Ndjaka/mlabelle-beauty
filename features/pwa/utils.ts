@@ -84,7 +84,7 @@ export function getClientPwaManifest(): MetadataRoute.Manifest {
         name: 'Prendre rendez-vous',
         short_name: 'Réserver',
         description: 'Choisir une prestation et réserver un créneau.',
-        url: '/#prestations-catalog',
+        url: '/prestations#prestations-catalog',
         icons: [clientManifestIcons[0]],
       },
     ],

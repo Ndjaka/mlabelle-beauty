@@ -11,10 +11,10 @@ export function NavigationWrappers({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <Header variant={isBooking ? "booking" : "home"} />
+      <Header variant={isBooking ? "booking" : "default"} />
       {children}
       <div className={isBooking ? "hidden md:block" : "w-full"}>
-        <Footer />
+        <Footer variant="landing" />
       </div>
     </>
   );

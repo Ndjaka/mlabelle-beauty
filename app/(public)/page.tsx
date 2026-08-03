@@ -1,16 +1,17 @@
-import { getActiveServices } from "@/features/services/queries";
-import { format } from "date-fns";
-import { ServicesCatalog } from "@/components/ui/services/services-catalog";
+import type { Metadata } from 'next'
 
-export const revalidate = 3600;
+import { HomeLanding } from '@/components/ui/home/home-landing'
+import { getHomePageData } from '@/features/home/queries'
+
+export const metadata: Metadata = {
+  title: 'Mlabelle Beauty | Coiffure & Esthétique',
+  description: 'Découvrez Mlabelle Beauty, ses prestations et réservez votre prochain rendez-vous beauté en ligne.',
+}
+
+export const revalidate = 3600
 
 export default async function HomePage() {
-  const services = await getActiveServices();
-  const today = format(new Date(), "yyyy-MM-dd");
+  const homePageData = await getHomePageData()
 
-  return (
-    <main className="flex-grow">
-      <ServicesCatalog services={services} today={today} />
-    </main>
-  );
+  return <HomeLanding {...homePageData} />
 }

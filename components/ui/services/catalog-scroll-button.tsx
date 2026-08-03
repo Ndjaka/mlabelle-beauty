@@ -4,7 +4,7 @@ import type { MouseEvent, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 
 const CATALOG_ID = 'prestations-catalog'
-const CATALOG_HREF = `/#${CATALOG_ID}`
+const CATALOG_HREF = `/prestations#${CATALOG_ID}`
 
 interface CatalogScrollButtonProps {
   children: ReactNode
@@ -21,9 +21,9 @@ export function CatalogScrollButton({
 }: CatalogScrollButtonProps) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     const target = document.getElementById(CATALOG_ID)
-    const isHomePage = window.location.pathname === '/'
+    const isCatalogPage = window.location.pathname === '/prestations'
 
-    if (!isHomePage || !target) return
+    if (!isCatalogPage || !target) return
 
     event.preventDefault()
     window.history.pushState(null, '', CATALOG_HREF)

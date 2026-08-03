@@ -36,20 +36,20 @@ export function MobileStickyRecap({
           <p className="font-label-caps text-[9px] uppercase tracking-[0.18em] text-secondary">
             Prestation
           </p>
-          <div className="mt-1 flex items-center justify-between gap-3">
-            <h3 className="truncate font-serif text-[22px] leading-[1.15] text-on-background">
-              {service.name}
-            </h3>
-            <span className="shrink-0 font-body-lg text-[16px] font-semibold text-on-background">
+          <h3 className="mt-1 line-clamp-2 font-serif text-[22px] leading-[1.15] text-on-background">
+            {service.name}
+          </h3>
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <span className="whitespace-nowrap font-body-lg text-[15px] font-semibold text-on-background">
               {formatPriceRange(service.price_cents, service.price_max_cents)}
             </span>
-          </div>
-          <p className="mt-2 flex items-center gap-1.5 font-body-md text-[12px] text-on-surface-variant">
-            <span className="material-symbols-outlined text-[15px] text-secondary">
-              schedule
+            <span className="flex shrink-0 items-center gap-1.5 font-body-md text-[12px] text-on-surface-variant">
+              <span className="material-symbols-outlined text-[15px] text-secondary">
+                schedule
+              </span>
+              {formatDuration(service.duration_minutes)}
             </span>
-            {formatDuration(service.duration_minutes)}
-          </p>
+          </div>
         </div>
       </div>
 

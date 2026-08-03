@@ -29,19 +29,19 @@ export function BookingFormSummary({
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex justify-between items-start gap-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <ServiceImage imageUrl={service.image_url} label={service.name} variant="sm" />
-            <div className="min-w-0">
-              <p className="font-label-caps text-[9px] uppercase tracking-[0.18em] text-secondary">
-                Prestation
-              </p>
-              <span className="font-body-lg text-[17px] text-on-background font-semibold">{service.name}</span>
-            </div>
+        <div className="flex items-center gap-3">
+          <ServiceImage imageUrl={service.image_url} label={service.name} variant="sm" />
+          <div className="min-w-0">
+            <p className="font-label-caps text-[9px] uppercase tracking-[0.18em] text-secondary">
+              Prestation
+            </p>
+            <p className="font-body-lg text-[17px] font-semibold leading-6 text-on-background">
+              {service.name}
+            </p>
+            <p className="mt-1 whitespace-nowrap font-body-md text-[14px] font-semibold text-on-surface-variant">
+              {formatPriceRange(service.price_cents, service.price_max_cents)}
+            </p>
           </div>
-          <span className="shrink-0 font-body-lg text-[17px] font-semibold text-on-background">
-            {formatPriceRange(service.price_cents, service.price_max_cents)}
-          </span>
         </div>
 
         <div className="grid gap-3 border-y border-outline-variant/25 py-4">
@@ -55,11 +55,11 @@ export function BookingFormSummary({
       </div>
 
       <div className="mt-auto bg-primary p-4">
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between gap-3">
           <span className="font-label-caps text-[10px] uppercase tracking-[0.18em] text-on-surface-variant">
             Total estimé
           </span>
-          <span className="font-serif text-[28px] leading-none text-on-background">
+          <span className="whitespace-nowrap text-right font-serif text-[22px] leading-tight text-on-background">
             {formatPriceRange(service.price_cents, service.price_max_cents)}
           </span>
         </div>

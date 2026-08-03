@@ -8,10 +8,6 @@ import {
   type ServiceFilter,
   type ServiceSort,
 } from '@/components/ui/services/services-catalog-controls'
-import { ServicesFinalCta } from '@/components/ui/services/services-final-cta'
-import { ServicesHero } from '@/components/ui/services/services-hero'
-import { ServicesProcess } from '@/components/ui/services/services-process'
-import { ServicesTrustBar } from '@/components/ui/services/services-trust-bar'
 import {
   getDefaultPublicCatalogCategoryId,
   isPublicCatalogService,
@@ -75,26 +71,22 @@ export function ServicesCatalog({ services, today }: ServicesCatalogProps) {
   return (
     <section
       id="prestations"
-      className="mx-auto w-full max-w-[1440px] px-gutter py-8 md:px-xxl md:py-14"
+      className="mx-auto w-full max-w-[1440px] px-gutter py-6 md:px-xxl md:py-10"
     >
-      <ServicesHero />
-      <ServicesTrustBar />
-      <ServicesProcess />
-
-      <div id="prestations-catalog" className="scroll-mt-28 pt-9 md:pt-12">
-        <div className="mb-5 flex flex-col gap-2 md:mb-6 md:flex-row md:items-end md:justify-between">
+      <div id="prestations-catalog" className="scroll-mt-28">
+        <header className="mb-5 flex flex-col gap-3 border-b border-secondary/20 pb-5 md:mb-6 md:flex-row md:items-end md:justify-between md:pb-7">
           <div>
             <p className="font-label-caps text-[10px] uppercase tracking-[0.2em] text-secondary">
               Prestations
             </p>
-            <h2 className="mt-2 font-serif text-[34px] leading-none text-foreground md:text-[44px]">
+            <h1 className="mt-2 max-w-[680px] font-serif text-[38px] leading-[0.98] text-foreground md:text-[52px]">
               Choisissez votre prestation
-            </h2>
+            </h1>
           </div>
-          <p className="max-w-[430px] font-sans text-[13px] leading-6 text-foreground/60 md:text-right">
-            Comparez les durées et les prix, puis sélectionnez une prestation pour voir les créneaux disponibles.
+          <p className="max-w-[430px] font-sans text-[13px] leading-6 text-foreground/60 md:pb-1 md:text-right">
+            Sélectionnez une catégorie, comparez les prestations puis choisissez votre créneau.
           </p>
-        </div>
+        </header>
 
         <ServicesCatalogControls
           activeFilter={activeFilter}
@@ -125,7 +117,6 @@ export function ServicesCatalog({ services, today }: ServicesCatalogProps) {
         </div>
       )}
 
-      <ServicesFinalCta />
     </section>
   )
 }

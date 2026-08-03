@@ -40,21 +40,19 @@ export function BookingConfirmationCard({
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <ServiceImage imageUrl={serviceImageUrl} label={serviceName} variant="sm" />
-          <div className="min-w-0">
-            <p className="font-label-caps text-[9px] uppercase tracking-[0.18em] text-secondary">
-              Prestation
-            </p>
-            <p className="font-body-lg text-[17px] font-semibold text-on-background">
-              {serviceName}
-            </p>
-          </div>
+      <div className="flex items-center gap-3">
+        <ServiceImage imageUrl={serviceImageUrl} label={serviceName} variant="sm" />
+        <div className="min-w-0">
+          <p className="font-label-caps text-[9px] uppercase tracking-[0.18em] text-secondary">
+            Prestation
+          </p>
+          <p className="font-body-lg text-[17px] font-semibold leading-6 text-on-background">
+            {serviceName}
+          </p>
+          <p className="mt-1 whitespace-nowrap font-body-md text-[14px] font-semibold text-on-surface-variant">
+            {price}
+          </p>
         </div>
-        <p className="shrink-0 font-body-lg text-[17px] font-semibold text-on-background">
-          {price}
-        </p>
       </div>
 
       <div className="mt-5 grid gap-3 border-y border-outline-variant/25 py-4">
@@ -77,7 +75,7 @@ export function BookingConfirmationCard({
           <span className="font-label-caps text-[10px] uppercase tracking-[0.18em] text-on-surface-variant">
             Total estimé
           </span>
-          <span className="font-serif text-[28px] leading-none text-on-background">
+          <span className="whitespace-nowrap text-right font-serif text-[22px] leading-tight text-on-background">
             {price}
           </span>
         </div>

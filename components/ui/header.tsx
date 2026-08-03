@@ -1,35 +1,61 @@
 'use client';
 
 import { Logo } from "@/components/ui/logo";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CatalogScrollButton } from "@/components/ui/services/catalog-scroll-button";
 
 interface HeaderProps {
-  variant?: "home" | "booking";
+  variant?: "booking" | "default" | "landing";
 }
 
-export function Header({ variant = "home" }: HeaderProps) {
+const PUBLIC_NAV_LINKS = [
+  { href: "/#a-propos", label: "À propos" },
+  { href: "/prestations", label: "Prestations" },
+  { href: "/#portfolio", label: "Portfolio" },
+] as const;
+
+export function Header({ variant = "default" }: HeaderProps) {
   const router = useRouter();
+  const isLanding = variant === "landing";
+  const navClassName = isLanding
+    ? "absolute top-0 z-50 w-full border-b border-white/12 bg-black/10 text-white backdrop-blur-sm"
+    : "sticky top-0 z-50 w-full border-b border-outline-variant/20 bg-background/95 backdrop-blur-md";
 
   return (
-    <nav className="w-full bg-background/95 backdrop-blur-md border-b border-outline-variant/20 sticky top-0 z-50">
-      {/* Desktop Header */}
-      <div className={`justify-between items-center w-full px-gutter md:px-xxl py-4 md:py-6 max-w-[1440px] mx-auto ${variant === "booking" ? "hidden md:flex" : "flex"}`}>
+    <nav className={navClassName}>
+      <div className={`mx-auto w-full max-w-[1440px] items-center justify-between px-gutter py-4 md:px-xxl md:py-5 ${variant === "booking" ? "hidden md:flex" : "flex"}`}>
         <Link href="/" aria-label="Retour à l’accueil" className="inline-flex">
-          <Logo size="md" priority />
+          <Logo tone={isLanding ? "light" : "copper"} size="md" priority />
         </Link>
 
-        {variant !== "booking" && (
-          <div className="flex items-center gap-xl">
-            <CatalogScrollButton size="sm" className="shadow-md">
-              RÉSERVER
-            </CatalogScrollButton>
+        <div className="flex items-center gap-8">
+          <div className="hidden items-center gap-7 lg:flex">
+            {PUBLIC_NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  isLanding
+                    ? "text-white/76 hover:text-white"
+                    : "text-foreground/65 hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
-        )}
+          <Button
+            href="/prestations#prestations-catalog"
+            size="sm"
+            variant={isLanding ? "outline" : "primary"}
+            className={isLanding ? "border-white/45 text-white hover:border-white" : "shadow-md"}
+          >
+            RÉSERVER
+          </Button>
+        </div>
       </div>
 
-      {/* Booking Mobile Header - Matched to Screenshot 2 */}
       {variant === "booking" && (
         <div className="flex md:hidden items-center w-full px-gutter py-3">
           <button onClick={() => router.back()} className="text-foreground p-1 -ml-2 mt-1" aria-label="Retour">

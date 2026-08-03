@@ -33,11 +33,11 @@ export function ServiceCard({ service, today }: ServiceCardProps) {
 
         <div className="mt-auto border-t border-secondary/15 pt-2.5 sm:pt-3">
           <div className="flex flex-col gap-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <span className="whitespace-nowrap font-serif text-[17px] leading-none text-foreground sm:text-[19px] xl:text-[20px]">
+            <div className="flex items-end justify-between gap-3">
+              <span className="min-w-0 font-serif text-[17px] leading-tight text-foreground sm:text-[19px] xl:text-[20px]">
                 {formatPriceRange(service.price_cents, service.price_max_cents)}
               </span>
-              <span className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground/70 xl:text-[12px]">
+              <span className="flex shrink-0 items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground/70 xl:text-[12px]">
                 <span className="material-symbols-outlined !text-[11px] xl:!text-[12px]" aria-hidden="true">
                   schedule
                 </span>

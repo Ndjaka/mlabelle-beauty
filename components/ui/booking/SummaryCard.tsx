@@ -36,19 +36,19 @@ export function SummaryCard({
       </h3>
 
       <div className="mb-10 mt-7 flex flex-col gap-6">
-        <div className="flex items-center justify-between gap-5">
-          <div className="flex min-w-0 items-center gap-3">
-            <ServiceImage imageUrl={service.image_url} label={service.name} variant="sm" />
-            <span className="font-body-lg text-[18px] font-semibold text-on-surface">
+        <div className="flex items-center gap-3">
+          <ServiceImage imageUrl={service.image_url} label={service.name} variant="sm" />
+          <div className="min-w-0">
+            <p className="font-body-lg text-[18px] font-semibold leading-6 text-on-surface">
               {service.name}
-            </span>
+            </p>
+            <p className="mt-1 whitespace-nowrap font-body-md text-[15px] font-semibold text-on-surface-variant">
+              {formatPriceRange(service.price_cents, service.price_max_cents)}
+            </p>
           </div>
-          <span className="font-body-lg text-[18px] font-semibold text-on-surface">
-            {formatPriceRange(service.price_cents, service.price_max_cents)}
-          </span>
         </div>
         <Button
-          href="/#prestations-catalog"
+          href="/prestations#prestations-catalog"
           variant="ghost"
           size="sm"
           className="w-fit px-0 py-0 text-[10px] text-secondary hover:text-foreground"
@@ -84,7 +84,9 @@ export function SummaryCard({
 
       <div className="mb-10 flex items-center justify-between border-t border-secondary/15 pt-6">
         <span className="font-serif text-[26px] text-on-surface">Total</span>
-        <span className="font-serif text-[28px] text-on-surface">{formatPriceRange(service.price_cents, service.price_max_cents)}</span>
+        <span className="whitespace-nowrap text-right font-serif text-[22px] leading-tight text-on-surface">
+          {formatPriceRange(service.price_cents, service.price_max_cents)}
+        </span>
       </div>
 
       {confirmHref ? (

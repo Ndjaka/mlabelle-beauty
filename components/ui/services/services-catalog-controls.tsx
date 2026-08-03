@@ -37,7 +37,36 @@ export function ServicesCatalogControls({
   onSortChange,
 }: ServicesCatalogControlsProps) {
   return (
-    <div className="flex flex-col gap-5 rounded-[8px] border border-secondary/15 bg-white/70 p-4 shadow-[0_12px_30px_rgba(30,27,21,0.04)] md:p-5">
+    <div className="flex flex-col gap-4">
+      <div
+        className="no-scrollbar flex gap-2 overflow-x-auto pb-1"
+        role="group"
+        aria-label="Catégories de prestations"
+      >
+        {filterOptions.map((option) => {
+          const isActive = option.id === activeFilter
+
+          return (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => onFilterChange(option.id)}
+              aria-pressed={isActive}
+              className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-[999px] border px-4 font-sans text-[12px] font-semibold transition-colors ${
+                isActive
+                  ? 'border-foreground bg-foreground text-white shadow-[0_4px_12px_rgba(30,27,21,0.18)]'
+                  : 'border-secondary/20 bg-white text-foreground/75 hover:border-secondary/50 hover:text-foreground'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
+                {option.icon}
+              </span>
+              {option.label}
+            </button>
+          )
+        })}
+      </div>
+
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <label className="relative block lg:w-[380px]">
           <span className="sr-only">Rechercher une prestation</span>
@@ -77,35 +106,6 @@ export function ServicesCatalogControls({
               ))}
             </select>
           </label>
-        </div>
-      </div>
-
-      <div>
-        <p className="mb-3 font-sans text-[12px] font-semibold text-foreground/70">
-          Catégories
-        </p>
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-          {filterOptions.map((option) => {
-            const isActive = option.id === activeFilter
-
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => onFilterChange(option.id)}
-                className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-[999px] border px-4 font-sans text-[12px] font-semibold transition-colors ${
-                  isActive
-                    ? 'border-foreground bg-foreground text-white shadow-[0_4px_12px_rgba(30,27,21,0.18)]'
-                    : 'border-secondary/20 bg-white text-foreground/75 hover:border-secondary/50 hover:text-foreground'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
-                  {option.icon}
-                </span>
-                {option.label}
-              </button>
-            )
-          })}
         </div>
       </div>
     </div>

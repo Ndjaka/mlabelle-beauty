@@ -43,7 +43,7 @@ export function BookingFormStickySummary({
               {formatPriceRange(service.price_cents, service.price_max_cents)}
             </span>
           </div>
-          <h3 className="mt-1 truncate font-serif text-[21px] leading-none text-on-background">
+          <h3 className="mt-1 line-clamp-2 font-serif text-[21px] leading-tight text-on-background">
             {service.name}
           </h3>
         </div>
