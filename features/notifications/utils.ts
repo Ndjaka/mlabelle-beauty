@@ -256,6 +256,10 @@ function buildCancelUrl(cancelToken: string): string {
 }
 
 function getSiteUrl(): string {
+  if (process.env.SITE_URL) {
+    return normalizeUrl(process.env.SITE_URL);
+  }
+
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL);
   }

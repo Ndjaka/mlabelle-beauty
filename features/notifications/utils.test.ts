@@ -13,7 +13,9 @@ const REQUEST_INTRO = 'Votre demande de réservation est reçue.';
 const REQUEST_BODY = `Nous avons bien reçu votre demande. Pour confirmer définitivement votre rendez-vous, un acompte de ${BOOKING_DEPOSIT_LABEL} est nécessaire. Le salon vous indiquera comment régler cet acompte.`;
 const REQUEST_PAYMENT_NOTICE = `Acompte à régler pour confirmation : ${BOOKING_DEPOSIT_LABEL}.`;
 const DEPOSIT_HIGHLIGHT_HTML = `<strong style="font-weight:700; color:#1A1A1A;">${BOOKING_DEPOSIT_LABEL}</strong>`;
-const originalSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const originalSiteUrl = process.env.SITE_URL;
+const originalPublicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const originalVercelUrl = process.env.VERCEL_URL;
 
 const bookingEmailData: BookingEmailData = {
   clientName: CLIENT_NAME,
@@ -29,15 +31,26 @@ const bookingEmailData: BookingEmailData = {
 describe('booking email HTML', () => {
   afterEach(() => {
     if (originalSiteUrl) {
-      process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
-      return;
+      process.env.SITE_URL = originalSiteUrl;
+    } else {
+      delete process.env.SITE_URL;
     }
 
-    delete process.env.NEXT_PUBLIC_SITE_URL;
+    if (originalPublicSiteUrl) {
+      process.env.NEXT_PUBLIC_SITE_URL = originalPublicSiteUrl;
+    } else {
+      delete process.env.NEXT_PUBLIC_SITE_URL;
+    }
+
+    if (originalVercelUrl) {
+      process.env.VERCEL_URL = originalVercelUrl;
+    } else {
+      delete process.env.VERCEL_URL;
+    }
   });
 
   it('renders the request email with a compact mobile-friendly title and highlighted deposit', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = SITE_URL;
+    process.env.SITE_URL = SITE_URL;
 
     const html = buildBookingEmailHtml({
       data: bookingEmailData,
@@ -73,7 +86,7 @@ describe('booking email HTML', () => {
   });
 
   it('escapes customer-provided content and keeps the cancellation link available', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = SITE_URL;
+    process.env.SITE_URL = SITE_URL;
 
     const html = buildBookingEmailHtml({
       data: bookingEmailData,
@@ -104,7 +117,7 @@ describe('booking email HTML', () => {
   });
 
   it('renders the hairdresser notification with escaped client details and dashboard link', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = SITE_URL;
+    process.env.SITE_URL = SITE_URL;
 
     const html = buildHairdresserBookingRequestEmailHtml({
       clientName: CLIENT_NAME,
@@ -125,5 +138,26 @@ describe('booking email HTML', () => {
     expect(html).toContain(`${SITE_URL}/dashboard`);
     expect(html).not.toContain(CLIENT_NAME);
     expect(html).not.toContain(SERVICE_NAME);
+  });
+
+  it('prefers the server site URL over public and Vercel URLs for email links', () => {
+    process.env.SITE_URL = 'https://mlabelle-beauty.fr/';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://old-public.example';
+    process.env.VERCEL_URL = 'mlabelle-beauty.vercel.app';
+
+    const html = buildHairdresserBookingRequestEmailHtml({
+      clientName: CLIENT_NAME,
+      clientEmail: 'cliente+test@example.com',
+      serviceName: SERVICE_NAME,
+      date: 'Jeudi 13 août 2026',
+      slot: '09:00',
+      duration: '45min',
+      price: '35,00 €',
+      deposit: BOOKING_DEPOSIT_LABEL,
+    });
+
+    expect(html).toContain('https://mlabelle-beauty.fr/dashboard');
+    expect(html).not.toContain('mlabelle-beauty.vercel.app/dashboard');
+    expect(html).not.toContain('old-public.example/dashboard');
   });
 });
