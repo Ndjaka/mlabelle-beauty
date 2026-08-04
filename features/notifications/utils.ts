@@ -10,6 +10,8 @@ export interface BookingEmailData {
   cancelToken: string;
 }
 
+const DEFAULT_SITE_URL = 'https://mlabelle-beauty.fr';
+
 export interface HairdresserBookingRequestEmailData {
   clientName: string;
   clientEmail: string;
@@ -264,11 +266,11 @@ function getSiteUrl(): string {
     return normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL);
   }
 
-  if (process.env.VERCEL_URL) {
-    return normalizeUrl(`https://${process.env.VERCEL_URL}`);
+  if (process.env.NODE_ENV === 'development') {
+    return 'http://localhost:3000';
   }
 
-  return 'http://localhost:3000';
+  return DEFAULT_SITE_URL;
 }
 
 function normalizeUrl(url: string): string {

@@ -160,4 +160,21 @@ describe('booking email HTML', () => {
     expect(html).not.toContain('mlabelle-beauty.vercel.app/dashboard');
     expect(html).not.toContain('old-public.example/dashboard');
   });
+
+  it('uses the official domain instead of Vercel when no site URL is configured', () => {
+    delete process.env.SITE_URL;
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    process.env.VERCEL_URL = 'mlabelle-beauty.vercel.app';
+
+    const html = buildBookingEmailHtml({
+      data: bookingEmailData,
+      intro: REQUEST_INTRO,
+      body: REQUEST_BODY,
+      paymentNotice: REQUEST_PAYMENT_NOTICE,
+      isCancellation: false,
+    });
+
+    expect(html).toContain('https://mlabelle-beauty.fr/booking/cancel?token=cancel-token');
+    expect(html).not.toContain('mlabelle-beauty.vercel.app/booking/cancel');
+  });
 });
