@@ -61,6 +61,20 @@ description: Use this skill when writing any code that interacts with Supabase o
 | `client_day_before_reminder_sent_at` | `timestamptz` | Tracks J-1 client reminder email |
 | `client_two_hours_reminder_sent_at` | `timestamptz` | Tracks 2h-before client reminder email |
 
+### `reviews`
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | Primary key |
+| `client_name` | `text` | Public display name |
+| `client_email` | `text` | Optional internal contact, never shown publicly |
+| `rating` | `int2` | 1 to 5 |
+| `comment` | `text` | Review body |
+| `service_id` | `uuid` | Optional FK → `services.id`, set null on delete |
+| `booking_id` | `uuid` | Optional FK → `bookings.id`, set null on delete |
+| `is_published` | `bool` | Controls public visibility |
+| `created_at` | `timestamptz` | Default `now()` |
+| `updated_at` | `timestamptz` | Maintained by trigger |
+
 ---
 
 ## Query Rules
@@ -112,6 +126,7 @@ Never import the service role client into Client Components, public UI component
 - **`bookings`**: Public INSERT (clients can book). SELECT/UPDATE/DELETE restricted to authenticated user (hairdresser) or matching `cancel_token`.
 - **`services`**: Public SELECT. INSERT/UPDATE/DELETE restricted to authenticated user.
 - **`service_categories`**: Public SELECT. INSERT/UPDATE/DELETE restricted to an authenticated admin. Deletion is blocked while services reference the category.
+- **`reviews`**: Public SELECT only for published reviews. INSERT/UPDATE/DELETE restricted to an authenticated admin.
 - **`schedule_rules`**: Public SELECT. INSERT/UPDATE/DELETE restricted to authenticated user.
 - **`days_off`**: Public SELECT. INSERT/UPDATE/DELETE restricted to authenticated user.
 

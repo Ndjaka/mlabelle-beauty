@@ -6,6 +6,7 @@ type DashboardNavKey =
   | 'bookings'
   | 'services'
   | 'categories'
+  | 'reviews'
   | 'schedule'
 
 const dashboardNavItems: Array<Omit<DashboardNavItem, 'active'> & { key: DashboardNavKey }> = [
@@ -14,6 +15,7 @@ const dashboardNavItems: Array<Omit<DashboardNavItem, 'active'> & { key: Dashboa
   { key: 'bookings', label: 'Réservations', href: '/reservations', icon: 'event_available' },
   { key: 'services', label: 'Prestations', href: '/services', icon: 'content_cut' },
   { key: 'categories', label: 'Catégories', href: '/categories', icon: 'category' },
+  { key: 'reviews', label: 'Avis', href: '/reviews', icon: 'reviews' },
   { key: 'schedule', label: 'Horaires & jours off', href: '/schedule', icon: 'schedule' },
 ]
 

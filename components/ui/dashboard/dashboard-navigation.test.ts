@@ -15,6 +15,7 @@ describe('dashboard navigation', () => {
       '/reservations',
       '/services',
       '/categories',
+      '/reviews',
       '/schedule',
     ])
   })

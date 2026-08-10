@@ -88,6 +88,60 @@ export type Database = {
         }
         Relationships: []
       }
+      reviews: {
+        Row: {
+          booking_id: string | null
+          client_email: string | null
+          client_name: string
+          comment: string
+          created_at: string
+          id: string
+          is_published: boolean
+          rating: number
+          service_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          booking_id?: string | null
+          client_email?: string | null
+          client_name: string
+          comment: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating: number
+          service_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          booking_id?: string | null
+          client_email?: string | null
+          client_name?: string
+          comment?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating?: number
+          service_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       schedule_rules: {
         Row: {
           close_time: string

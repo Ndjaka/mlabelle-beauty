@@ -4,6 +4,7 @@ import { HomeFinalCta } from '@/components/ui/home/home-final-cta'
 import { HomeHero } from '@/components/ui/home/home-hero'
 import { HomePortfolio } from '@/components/ui/home/home-portfolio'
 import { HomeProcess } from '@/components/ui/home/home-process'
+import { HomeReviews } from '@/components/ui/home/home-reviews'
 import type { HomePageData } from '@/features/home/queries'
 
 type HomeLandingProps = HomePageData
@@ -11,6 +12,7 @@ type HomeLandingProps = HomePageData
 export function HomeLanding({
   featuredServices,
   portfolioServices,
+  reviews,
   today,
 }: HomeLandingProps) {
   const heroService = portfolioServices[0]
@@ -24,6 +26,7 @@ export function HomeLanding({
       <HomeAbout />
       <HomeFeaturedServices services={featuredServices} today={today} />
       <HomePortfolio services={portfolioServices} today={today} />
+      <HomeReviews reviews={reviews} />
       <HomeProcess />
       <HomeFinalCta />
     </main>
