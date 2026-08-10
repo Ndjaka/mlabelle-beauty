@@ -1,12 +1,13 @@
 'use client'
 
-import Image, { type ImageLoaderProps } from 'next/image'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 type ServiceImageProps = {
   className?: string
   imageUrl?: string | null
   label: string
+  sizes?: string
   variant?: 'card' | 'md' | 'sm'
 }
 
@@ -16,10 +17,17 @@ const variantClassNames = {
   sm: 'size-12',
 }
 
+const imageSizes = {
+  card: '(max-width: 640px) 38vw, (max-width: 1024px) 24vw, 220px',
+  md: '56px',
+  sm: '48px',
+}
+
 export function ServiceImage({
   className,
   imageUrl,
   label,
+  sizes,
   variant = 'md',
 }: ServiceImageProps) {
   const variantClassName = variantClassNames[variant]
@@ -28,12 +36,11 @@ export function ServiceImage({
   if (imageUrl) {
     return (
       <Image
-        loader={serviceImageLoader}
         src={imageUrl}
         alt={label}
         width={variant === 'card' ? 800 : 80}
         height={variant === 'card' ? 600 : 80}
-        unoptimized
+        sizes={sizes ?? imageSizes[variant]}
         className={cn(
           variantClassName,
           'shrink-0 border border-outline-variant object-cover',
@@ -57,8 +64,4 @@ export function ServiceImage({
       </span>
     </div>
   )
-}
-
-function serviceImageLoader({ src }: ImageLoaderProps): string {
-  return src
 }
