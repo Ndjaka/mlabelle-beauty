@@ -1,6 +1,7 @@
 import { createServerClient } from '@/lib/supabase/server'
 import type {
   PaginatedReviews,
+  PaginatedPublicReviews,
   PublicReview,
   Review,
   ReviewPublicationFilter,
@@ -74,6 +75,31 @@ export async function getPublishedReviews(limit = 6): Promise<PublicReview[]> {
   if (error) throw new Error(error.message)
 
   return data.map(mapPublicReviewRow)
+}
+
+export async function getPublishedReviewsPage({
+  page = 1,
+  pageSize = 9,
+}: {
+  page?: number
+  pageSize?: number
+} = {}): Promise<PaginatedPublicReviews> {
+  const supabase = await createServerClient()
+  const from = (page - 1) * pageSize
+  const to = from + pageSize - 1
+  const { data, error, count } = await supabase
+    .from('reviews')
+    .select(PUBLIC_REVIEW_SELECT, { count: 'exact' })
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .range(from, to)
+
+  if (error) throw new Error(error.message)
+
+  return {
+    data: data.map(mapPublicReviewRow),
+    total: count ?? 0,
+  }
 }
 
 function mapReviewRow(review: Review): Review {

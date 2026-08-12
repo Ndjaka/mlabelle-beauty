@@ -13,6 +13,7 @@ const PUBLIC_NAV_LINKS = [
   { href: "/#a-propos", label: "À propos" },
   { href: "/prestations", label: "Prestations" },
   { href: "/#portfolio", label: "Portfolio" },
+  { href: "/avis", label: "Avis" },
 ] as const;
 
 export function Header({ variant = "default" }: HeaderProps) {

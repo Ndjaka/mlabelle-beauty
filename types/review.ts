@@ -34,6 +34,11 @@ export type PaginatedReviews = {
   total: number
 }
 
+export type PaginatedPublicReviews = {
+  data: PublicReview[]
+  total: number
+}
+
 export type CreateReviewInput = {
   client_name: string
   client_email?: string | null
@@ -41,4 +46,31 @@ export type CreateReviewInput = {
   comment: string
   service_id?: string | null
   is_published?: boolean
+}
+
+export type ReviewInvitationDetails = {
+  bookingId: string
+  clientName: string
+  serviceName: string
+  startsAt: string
+}
+
+export type ReviewRequestBooking = ReviewInvitationDetails & {
+  clientEmail: string
+  endsAt: string
+  reviewToken: string
+  reviewRequestedAt: string | null
+  serviceId: string
+  status: import('@/types/booking').BookingStatus
+}
+
+export type ReviewInvitationState =
+  | { status: 'valid'; details: ReviewInvitationDetails }
+  | { status: 'already_submitted'; details: ReviewInvitationDetails }
+  | { status: 'invalid' }
+  | { status: 'unavailable'; message: string }
+
+export type SubmitReviewActionState = {
+  success: boolean
+  error?: string
 }

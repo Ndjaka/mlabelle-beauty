@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getPublishedReviews } from '@/features/reviews/queries'
+import {
+  getPublishedReviews,
+  getPublishedReviewsPage,
+} from '@/features/reviews/queries'
 import { createServerClient } from '@/lib/supabase/server'
 
 vi.mock('@/lib/supabase/server', () => ({
@@ -63,5 +66,29 @@ describe('getPublishedReviews', () => {
     )
 
     await expect(getPublishedReviews()).rejects.toThrow('reviews unavailable')
+  })
+
+  it('loads a paginated public reviews page', async () => {
+    const range = vi.fn().mockResolvedValue({
+      data: [PUBLISHED_REVIEW],
+      error: null,
+      count: 24,
+    })
+    const order = vi.fn().mockReturnValue({ range })
+    const eq = vi.fn().mockReturnValue({ order })
+    const select = vi.fn().mockReturnValue({ eq })
+    const from = vi.fn().mockReturnValue({ select })
+
+    vi.mocked(createServerClient).mockResolvedValue(
+      { from } as unknown as Awaited<ReturnType<typeof createServerClient>>,
+    )
+
+    const reviews = await getPublishedReviewsPage({ page: 2, pageSize: 9 })
+
+    expect(select).toHaveBeenCalledWith(expect.any(String), { count: 'exact' })
+    expect(eq).toHaveBeenCalledWith('is_published', true)
+    expect(order).toHaveBeenCalledWith('created_at', { ascending: false })
+    expect(range).toHaveBeenCalledWith(9, 17)
+    expect(reviews).toEqual({ data: [PUBLISHED_REVIEW], total: 24 })
   })
 })

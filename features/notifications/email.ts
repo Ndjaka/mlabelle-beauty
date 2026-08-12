@@ -9,12 +9,17 @@ import {
   type BookingEmailTemplateOptions,
 } from '@/features/notifications/utils';
 import type { ClientReminderKind } from '@/types/booking';
+import {
+  buildReviewRequestEmailHtml,
+  type ReviewRequestEmailData,
+} from '@/features/notifications/review-request-template';
 
 const EMAIL_FROM = 'Mlabelle Beauty <contact@mlabelle-beauty.fr>';
 const CONFIRMATION_SUBJECT = 'Votre réservation est confirmée — Mlabelle Beauty';
 const REQUEST_RECEIVED_SUBJECT = 'Votre demande de réservation est reçue — Mlabelle Beauty';
 const DAY_BEFORE_REMINDER_SUBJECT = 'Rappel — Votre rendez-vous demain chez Mlabelle Beauty';
 const TWO_HOURS_REMINDER_SUBJECT = 'Rappel — Votre rendez-vous dans 2h chez Mlabelle Beauty';
+const REVIEW_REQUEST_SUBJECT = 'Votre avis compte — Mlabelle Beauty';
 
 export type { BookingEmailData } from '@/features/notifications/utils';
 
@@ -90,6 +95,17 @@ export async function sendHairdresserBookingRequestReceived(
   if (error) {
     throw new Error(error.message);
   }
+}
+
+export async function sendReviewRequest(data: ReviewRequestEmailData): Promise<void> {
+  const { error } = await resend.emails.send({
+    from: EMAIL_FROM,
+    to: data.clientEmail,
+    subject: REVIEW_REQUEST_SUBJECT,
+    html: buildReviewRequestEmailHtml(data),
+  });
+
+  if (error) throw new Error(error.message);
 }
 
 export async function sendBookingReminder(

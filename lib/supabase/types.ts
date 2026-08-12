@@ -25,6 +25,8 @@ export type Database = {
           created_at: string
           ends_at: string
           id: string
+          review_requested_at: string | null
+          review_token: string
           service_id: string
           starts_at: string
           status: string
@@ -39,6 +41,8 @@ export type Database = {
           created_at?: string
           ends_at: string
           id?: string
+          review_requested_at?: string | null
+          review_token?: string
           service_id: string
           starts_at: string
           status?: string
@@ -53,6 +57,8 @@ export type Database = {
           created_at?: string
           ends_at?: string
           id?: string
+          review_requested_at?: string | null
+          review_token?: string
           service_id?: string
           starts_at?: string
           status?: string
@@ -129,7 +135,7 @@ export type Database = {
           {
             foreignKeyName: "reviews_booking_id_fkey"
             columns: ["booking_id"]
-            isOneToOne: false
+            isOneToOne: true
             referencedRelation: "bookings"
             referencedColumns: ["id"]
           },

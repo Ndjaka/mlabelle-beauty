@@ -257,7 +257,7 @@ function buildCancelUrl(cancelToken: string): string {
   return url.toString();
 }
 
-function getSiteUrl(): string {
+export function getSiteUrl(): string {
   if (process.env.SITE_URL) {
     return normalizeUrl(process.env.SITE_URL);
   }
@@ -277,7 +277,7 @@ function normalizeUrl(url: string): string {
   return url.endsWith('/') ? url.slice(0, -1) : url;
 }
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

@@ -5,6 +5,7 @@ import { StatusBadge } from '@/components/ui/dashboard/status-badge'
 import { CancelBookingModal } from '@/components/ui/dashboard/cancel-booking-modal'
 import { ConfirmBookingButton } from '@/components/ui/dashboard/confirm-booking-button'
 import { ConfirmBookingModal } from '@/components/ui/dashboard/confirm-booking-modal'
+import { RequestReviewButton } from '@/components/ui/dashboard/request-review-button'
 import type { DashboardRecentBooking } from '@/types/dashboard'
 import { cn } from '@/lib/utils'
 
@@ -107,6 +108,9 @@ export function BookingDetailPanel({ booking, isOpen, onClose }: BookingDetailPa
             onClick={() => setIsConfirmModalOpen(true)}
             status={booking.status}
           />
+          {booking.status === 'Confirmé' && (
+            <RequestReviewButton bookingId={booking.id} />
+          )}
           {canCancelBooking ? (
             <button
               onClick={() => setIsCancelModalOpen(true)}

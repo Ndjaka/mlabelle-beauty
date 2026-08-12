@@ -50,6 +50,10 @@ description: Use this skill when creating new files, new folders, new features, 
 │   │   └── utils.ts
 │   ├── reviews/
 │   │   ├── actions.ts
+│   │   ├── invitation-actions.ts     # Admin email request + public submission orchestration
+│   │   ├── invitation-queries.ts     # Token-verified public invitation reads
+│   │   ├── invitation-mutations.ts   # Trusted review submission and request tracking
+│   │   ├── invitation-utils.ts       # Eligibility and public form validation
 │   │   ├── queries.ts
 │   │   ├── mutations.ts
 │   │   └── utils.ts
@@ -107,3 +111,4 @@ description: Use this skill when creating new files, new folders, new features, 
 - Resend client initialization
 - No business logic
 - `supabase/service-role.ts` must stay server-only and must only be used by feature-layer code for trusted internal operations that cannot rely on public RLS, such as booking availability checks or token-verified booking confirmation/cancellation.
+- Public review submissions use `booking_id + review_token`. The token is verified again in the mutation layer, and booking-owned identity/service data is never accepted from the browser.

@@ -60,6 +60,8 @@ description: Use this skill when writing any code that interacts with Supabase o
 | `created_at` | `timestamptz` | Default `now()` |
 | `client_day_before_reminder_sent_at` | `timestamptz` | Tracks J-1 client reminder email |
 | `client_two_hours_reminder_sent_at` | `timestamptz` | Tracks 2h-before client reminder email |
+| `review_token` | `uuid` | Dedicated token for a post-appointment review link |
+| `review_requested_at` | `timestamptz` | Tracks the latest review invitation email |
 
 ### `reviews`
 | Column | Type | Notes |
@@ -74,6 +76,8 @@ description: Use this skill when writing any code that interacts with Supabase o
 | `is_published` | `bool` | Controls public visibility |
 | `created_at` | `timestamptz` | Default `now()` |
 | `updated_at` | `timestamptz` | Maintained by trigger |
+
+`reviews.booking_id` is unique when present: one booking can produce at most one client review.
 
 ---
 
@@ -116,6 +120,7 @@ Use it sparingly, only inside `/features`, for trusted internal operations that 
 - computing slot availability from private booking times
 - reading a booking after verifying `booking_id + cancel_token`
 - cancelling a booking after verifying `cancel_token`
+- reading and writing a review invitation after verifying `booking_id + review_token`
 
 Never import the service role client into Client Components, public UI components, or broad admin queries that should be protected by RLS.
 

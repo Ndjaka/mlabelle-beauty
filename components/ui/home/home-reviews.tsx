@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { HomeReviewCard } from '@/components/ui/home/home-review-card'
 import { HomeSectionHeading } from '@/components/ui/home/home-section-heading'
 import type { PublicReview } from '@/types/review'
@@ -28,6 +29,16 @@ export function HomeReviews({ reviews }: HomeReviewsProps) {
           {reviews.map((review) => (
             <HomeReviewCard key={review.id} review={review} />
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Button
+            href="/avis"
+            variant="outline"
+            className="border-white/30 text-white hover:border-[#d99a76] hover:text-white"
+          >
+            Voir tous les avis
+          </Button>
         </div>
       </div>
     </section>

@@ -132,6 +132,20 @@ Client clicks cancel link (email contains /cancel?token=UUID)
   → Send cancellation confirmation email
 ```
 
+## Review Request Flow
+
+```
+Admin opens a completed confirmed booking
+  → Send an email containing /avis/deposer?booking_id=UUID&token=REVIEW_TOKEN
+  → Client submits a rating and comment
+  → Re-verify booking_id + review_token and appointment eligibility server-side
+  → Insert one hidden review linked to the booking and service
+  → Hairdresser publishes or rejects the review from the dashboard
+```
+
+> `review_token` is distinct from `cancel_token`. Client identity, email, and service
+> are copied from the verified booking and never trusted from the public form.
+
 ---
 
 ## Types

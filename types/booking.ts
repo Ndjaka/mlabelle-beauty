@@ -33,6 +33,8 @@ export interface BookingWithService {
   ends_at: string;
   status: BookingStatus;
   cancel_token: string;
+  review_token?: string;
+  review_requested_at?: string | null;
   service: {
     image_url?: string | null;
     name: string;
