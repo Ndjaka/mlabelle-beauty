@@ -28,6 +28,7 @@ Single-provider hair salon booking application.
 - **No component over 150 lines** — split into sub-components.
 - **One responsibility per file** — a file exports one primary thing.
 - **No `next/font/google`** — use local font files through `next/font/local` to avoid build-time network failures.
+- **Feature delivery report** — every delivered feature, bug fix, refactor, or implementation must include a summary, clickable absolute links to every modified project file, verification commands run, and commit/push hash when applicable.
 
 ## Naming Conventions
 | Item | Convention | Example |
