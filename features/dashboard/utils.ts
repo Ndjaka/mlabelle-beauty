@@ -105,6 +105,7 @@ export function mapBookingsToAgendaItems(
     id: booking.id,
     time: formatDashboardTime(new Date(booking.starts_at)),
     endTime: formatDashboardTime(new Date(booking.ends_at)),
+    endsAt: booking.ends_at,
     service: booking.service.name,
     client: booking.client_name,
     duration: formatDashboardDuration(booking.service.duration_minutes),
@@ -359,6 +360,7 @@ export function mapBookingsToRecentBookings(
     service: booking.service.name,
     date: formatRelativeBookingDate(new Date(booking.starts_at), referenceDate),
     time: formatDashboardTime(new Date(booking.starts_at)),
+    endsAt: booking.ends_at,
     duration: formatDashboardDuration(booking.service.duration_minutes),
     price: formatDashboardPriceRange(
       booking.service.price_cents,
@@ -368,7 +370,15 @@ export function mapBookingsToRecentBookings(
     email: booking.client_email,
     phone: booking.client_phone ?? null,
     note: formatCreatedAtNote(new Date(booking.created_at), referenceDate),
+    canRequestReview: canRequestReviewForBooking(booking, referenceDate),
   }))
+}
+
+function canRequestReviewForBooking(
+  booking: DashboardBookingWithCreatedAt,
+  referenceDate: Date
+): boolean {
+  return booking.status === 'confirmed' && new Date(booking.ends_at).getTime() <= referenceDate.getTime()
 }
 
 export function getTodaySalonRange(referenceDate: Date): {

@@ -56,11 +56,13 @@ export function mapAgendaItemToRecentBooking(
     service: item.service,
     date: item.date,
     time: item.time,
+    endsAt: item.endsAt,
     duration: item.duration,
     price: item.price,
     status: item.status,
     email: item.email,
     phone: item.phone,
     note: '',
+    canRequestReview: new Date(item.endsAt).getTime() <= Date.now(),
   }
 }

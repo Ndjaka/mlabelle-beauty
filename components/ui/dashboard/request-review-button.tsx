@@ -6,12 +6,16 @@ import { requestReviewByAdmin } from '@/features/reviews/invitation-actions'
 
 type RequestReviewButtonProps = {
   bookingId: string
+  canRequestReview: boolean
 }
 
-export function RequestReviewButton({ bookingId }: RequestReviewButtonProps) {
+export function RequestReviewButton({ bookingId, canRequestReview }: RequestReviewButtonProps) {
   const [isPending, startTransition] = useTransition()
+  const isDisabled = isPending || !canRequestReview
 
   function handleClick() {
+    if (!canRequestReview) return
+
     startTransition(async () => {
       const result = await requestReviewByAdmin(bookingId)
 
@@ -28,10 +32,17 @@ export function RequestReviewButton({ bookingId }: RequestReviewButtonProps) {
     <button
       type="button"
       className="w-full border border-secondary/50 bg-secondary/10 px-4 py-3 text-sm font-semibold uppercase text-foreground transition-colors hover:bg-secondary/20 disabled:cursor-wait disabled:opacity-60"
-      disabled={isPending}
+      disabled={isDisabled}
       onClick={handleClick}
     >
-      {isPending ? 'Envoi en cours…' : 'Demander un avis'}
+      {getButtonLabel(isPending, canRequestReview)}
     </button>
   )
+}
+
+function getButtonLabel(isPending: boolean, canRequestReview: boolean): string {
+  if (isPending) return 'Envoi en cours…'
+  if (!canRequestReview) return 'Avis disponible après le rendez-vous'
+
+  return 'Demander un avis'
 }

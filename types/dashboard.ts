@@ -22,6 +22,7 @@ export type DashboardAgendaItem =
       id: string
       time: string
       endTime: string
+      endsAt: string
       service: string
       client: string
       duration: string
@@ -76,12 +77,14 @@ export type DashboardRecentBooking = {
   service: string
   date: string
   time: string
+  endsAt: string
   duration: string
   price: string
   status: DashboardBookingStatus
   email: string
   phone: string | null
   note: string
+  canRequestReview: boolean
 }
 
 export type PaginatedDashboardReservations = {

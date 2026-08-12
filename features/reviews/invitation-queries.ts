@@ -1,5 +1,4 @@
 import { getReviewInvitationEligibility } from '@/features/reviews/invitation-utils'
-import { createServerClient } from '@/lib/supabase/server'
 import { createServiceRoleClient } from '@/lib/supabase/service-role'
 import type { BookingStatus } from '@/types/booking'
 import type {
@@ -63,7 +62,7 @@ export async function getReviewInvitationState(
 export async function getReviewRequestBookingById(
   bookingId: string
 ): Promise<ReviewRequestBooking | null> {
-  const supabase = await createServerClient()
+  const supabase = createServiceRoleClient()
   const { data, error } = await supabase
     .from('bookings')
     .select(REVIEW_INVITATION_BOOKING_SELECT)

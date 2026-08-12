@@ -19,6 +19,7 @@ describe('dashboard agenda navigation', () => {
     id: 'booking-id',
     time: '09:00',
     endTime: '09:45',
+    endsAt: '2026-06-10T07:45:00.000Z',
     service: 'Brushing',
     client: 'Camille Laurent',
     duration: '45 min',
@@ -92,12 +93,14 @@ describe('dashboard agenda navigation', () => {
       service: 'Brushing',
       date: 'Aujourd’hui',
       time: '09:00',
+      endsAt: '2026-06-10T07:45:00.000Z',
       duration: '45 min',
       price: '35,00 €',
       status: 'Confirmé',
       email: 'camille@example.com',
       phone: null,
       note: '',
+      canRequestReview: true,
     })
   })
 })

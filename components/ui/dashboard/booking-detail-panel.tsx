@@ -109,7 +109,7 @@ export function BookingDetailPanel({ booking, isOpen, onClose }: BookingDetailPa
             status={booking.status}
           />
           {booking.status === 'Confirmé' && (
-            <RequestReviewButton bookingId={booking.id} />
+            <RequestReviewButton bookingId={booking.id} canRequestReview={booking.canRequestReview} />
           )}
           {canCancelBooking ? (
             <button

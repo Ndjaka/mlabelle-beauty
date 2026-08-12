@@ -42,6 +42,12 @@ export async function requestReviewByAdmin(bookingId: string): Promise<ActionRes
         error: 'Le rendez-vous doit être confirmé et terminé avant de demander un avis.',
       }
     }
+    if (!booking.clientEmail.trim()) {
+      return {
+        success: false,
+        error: 'Cette réservation n’a pas d’e-mail client pour envoyer la demande d’avis.',
+      }
+    }
 
     await sendReviewRequest({
       bookingId: booking.bookingId,
@@ -57,6 +63,18 @@ export async function requestReviewByAdmin(bookingId: string): Promise<ActionRes
   } catch (error) {
     if (error instanceof Error && error.message === 'UNAUTHORIZED') {
       return { success: false, error: 'Votre session admin a expiré. Reconnectez-vous.' }
+    }
+    if (error instanceof Error && error.message === 'Missing Supabase service role configuration') {
+      return {
+        success: false,
+        error: 'La configuration serveur Supabase est incomplète.',
+      }
+    }
+    if (error instanceof Error && error.message === 'REVIEW_SERVICE_NOT_FOUND') {
+      return {
+        success: false,
+        error: 'La prestation liée à cette réservation est introuvable.',
+      }
     }
     return { success: false, error: 'Impossible d’envoyer la demande d’avis.' }
   }
