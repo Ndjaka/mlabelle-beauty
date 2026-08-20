@@ -22,11 +22,11 @@ export function CancellationConfirmation({
   const durationLabel = `${booking.service.duration_minutes}min`;
 
   return (
-    <main className="flex-grow px-5 py-10 md:px-10 md:py-[var(--spacing-xxl,80px)]">
-      <div className="mx-auto grid w-full max-w-[1040px] gap-8 animate-fade-in md:grid-cols-[0.9fr_1.1fr] md:items-start">
-        <div className="rounded-[32px] border border-secondary/20 bg-surface-container p-6 shadow-[0_24px_70px_rgba(30,27,21,0.08)] md:p-10">
-          <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#ba1a1a]/20 bg-[#ffdad6]">
-            <span className="material-symbols-outlined text-[30px] text-[#ba1a1a]">
+    <main className="flex-grow px-4 py-8 sm:px-6 md:px-10 md:py-16">
+      <div className="mx-auto grid w-full max-w-[1040px] animate-fade-in gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-start lg:gap-8">
+        <div className="border border-secondary/20 bg-surface-container p-5 shadow-[0_24px_70px_rgba(30,27,21,0.08)] sm:p-7 md:p-10">
+          <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#ba1a1a]/20 bg-[#ffdad6] sm:h-14 sm:w-14">
+            <span className="material-symbols-outlined text-[28px] text-[#ba1a1a] sm:text-[30px]">
               priority_high
             </span>
           </div>
@@ -35,61 +35,63 @@ export function CancellationConfirmation({
             Annulation
           </span>
 
-          <h1 className="mt-4 font-serif text-[38px] leading-[1.02] tracking-[-0.02em] text-foreground md:text-[58px]">
+          <h1 className="mt-4 font-serif text-4xl leading-tight text-foreground sm:text-5xl md:text-[58px] md:leading-[1.05]">
             Annuler ce rendez-vous ?
           </h1>
 
-          <p className="mt-5 font-sans text-[16px] leading-7 text-foreground/70 md:text-[18px] md:leading-8">
+          <p className="mt-4 font-sans text-base leading-7 text-foreground/70 md:text-lg md:leading-8">
             Votre rendez-vous restera actif tant que vous n’aurez pas confirmé
             l’annulation.
           </p>
 
-          <div className="mt-7 border-l-4 border-secondary bg-background px-5 py-4">
-            <p className="font-sans text-[14px] leading-6 text-foreground/70">
+          <div className="mt-6 border-l-4 border-secondary bg-background px-4 py-4 sm:px-5">
+            <p className="font-sans text-sm leading-6 text-foreground/70">
               Si vous gardez ce rendez-vous, aucune action n’est nécessaire :
               vous pouvez simplement revenir à l’accueil.
             </p>
           </div>
         </div>
 
-        <section className="border border-outline-variant/70 bg-background p-5 shadow-[0_22px_60px_rgba(30,27,21,0.06)] md:p-8">
+        <section className="border border-outline-variant/70 bg-background p-4 shadow-[0_22px_60px_rgba(30,27,21,0.06)] sm:p-6 md:p-8">
           {errorMessage ? (
             <div className="mb-5 border border-[#ba1a1a]/20 bg-[#ffdad6]/40 p-4">
-              <p className="font-sans text-[15px] leading-[1.6] text-[#ba1a1a]">
+              <p className="font-sans text-sm leading-6 text-[#ba1a1a] sm:text-[15px]">
                 {errorMessage}
               </p>
             </div>
           ) : null}
 
-          <div className="flex items-start gap-4 border-b border-secondary/15 pb-5">
+          <div className="grid gap-4 border-b border-secondary/15 pb-5 sm:grid-cols-[auto_1fr] sm:items-start">
             <ServiceImage
               imageUrl={booking.service.image_url}
               label={booking.service.name}
               variant="sm"
-              className="size-16"
+              className="size-16 sm:size-20"
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0">
               <span className="label-caps text-secondary">
                 Récapitulatif
               </span>
-              <h2 className="mt-1 truncate font-serif text-[30px] leading-tight text-foreground">
-                {booking.service.name}
-              </h2>
-              <p className="mt-2 font-sans text-[13px] leading-5 text-foreground/60">
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <h2 className="min-w-0 font-serif text-3xl leading-tight text-foreground sm:text-[30px]">
+                  {booking.service.name}
+                </h2>
+                <p className="shrink-0 font-sans text-xl font-semibold leading-tight text-foreground sm:text-right">
+                  {priceLabel}
+                </p>
+              </div>
+              <p className="mt-2 font-sans text-sm leading-5 text-foreground/60">
                 Demande liée à cette adresse e-mail.
               </p>
             </div>
-            <p className="shrink-0 font-sans text-[20px] font-semibold text-foreground">
-              {priceLabel}
-            </p>
           </div>
 
-          <div className="grid gap-4 border-b border-secondary/15 py-5 md:grid-cols-2">
+          <div className="grid gap-4 border-b border-secondary/15 py-5 sm:grid-cols-2">
             <div>
               <span className="label-caps mb-1 block text-secondary">
                 Date
               </span>
-              <span className="font-sans text-[16px] font-semibold leading-[1.6] text-foreground capitalize">
+              <span className="font-sans text-base font-semibold leading-7 text-foreground capitalize">
                 {dateLabel}
               </span>
             </div>
@@ -97,28 +99,28 @@ export function CancellationConfirmation({
               <span className="label-caps mb-1 block text-secondary">
                 Horaire
               </span>
-              <span className="font-sans text-[16px] font-semibold leading-[1.6] text-foreground">
+              <span className="font-sans text-base font-semibold leading-7 text-foreground">
                 {timeLabel} · {durationLabel}
               </span>
             </div>
           </div>
 
           <div className="py-5">
-            <p className="font-sans text-[14px] leading-6 text-foreground/65">
+            <p className="font-sans text-sm leading-6 text-foreground/65">
               Après confirmation, le créneau sera libéré et un e-mail
               d’annulation vous sera envoyé.
             </p>
           </div>
 
-          <form action={action} className="space-y-3">
-            <Button href="/" variant="outline" className="w-full">
-              CONSERVER MON RENDEZ-VOUS
-            </Button>
+          <form action={action} className="flex flex-col gap-3 sm:flex-col-reverse">
             <Button
               type="submit"
-              className="w-full bg-[#ba1a1a] hover:bg-[#9f1717]"
+              className="w-full bg-[#ba1a1a] px-4 hover:bg-[#9f1717]"
             >
               CONFIRMER L&apos;ANNULATION
+            </Button>
+            <Button href="/" variant="outline" className="w-full px-4">
+              CONSERVER MON RENDEZ-VOUS
             </Button>
           </form>
         </section>

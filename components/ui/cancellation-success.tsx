@@ -16,12 +16,12 @@ export function CancellationSuccess({ booking }: CancellationSuccessProps) {
   const duration = booking.service.duration_minutes;
 
   return (
-    <main className="flex-grow flex items-center justify-center px-6 py-[var(--spacing-xxl,80px)]">
-      <div className="w-full max-w-[600px] text-center animate-fade-in">
+    <main className="flex flex-grow items-center justify-center px-4 py-8 sm:px-6 md:py-16">
+      <div className="w-full max-w-[600px] animate-fade-in text-center">
 
         {/* Icon */}
-        <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-full border border-[var(--secondary)]/30">
-          <span className="material-symbols-outlined text-4xl text-[var(--secondary)]">close</span>
+        <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-full border border-[var(--secondary)]/30 sm:mb-6 sm:h-16 sm:w-16">
+          <span className="material-symbols-outlined text-3xl text-[var(--secondary)] sm:text-4xl">close</span>
         </div>
 
         {/* Gold label */}
@@ -30,33 +30,33 @@ export function CancellationSuccess({ booking }: CancellationSuccessProps) {
         </div>
 
         {/* Title */}
-        <h1 className="font-serif text-[36px] md:text-[48px] leading-[1.2] md:leading-[1.2] tracking-[-0.02em] text-[var(--foreground)] mb-4">
-          Réservation Annulée
+        <h1 className="mb-4 font-serif text-4xl leading-tight text-[var(--foreground)] md:text-5xl">
+          Réservation annulée
         </h1>
 
         {/* Subtitle */}
-        <p className="font-sans text-[18px] leading-[1.6] text-[var(--outline)] mb-[48px]">
+        <p className="mb-8 font-sans text-base leading-7 text-[var(--outline)] sm:text-lg md:mb-12">
           Votre rendez-vous a bien été annulé
         </p>
 
         {/* Booking summary card */}
-        <div className="bg-[var(--surface-container)] border border-[var(--outline-variant)] p-[48px] mb-6 text-left">
-          <div className="border-b border-[var(--outline-variant)] pb-4 mb-4 flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
+        <div className="mb-5 border border-[var(--outline-variant)] bg-[var(--surface-container)] p-5 text-left sm:p-7 md:mb-6 md:p-10">
+          <div className="mb-4 flex flex-col gap-2 border-b border-[var(--outline-variant)] pb-4 md:flex-row md:items-baseline md:justify-between">
             <span className="label-caps text-[var(--secondary)]">PRESTATION</span>
-            <span className="font-serif text-[24px] leading-[1.4] text-[var(--foreground)]">
+            <span className="font-serif text-2xl leading-tight text-[var(--foreground)] md:text-right">
               {booking.service.name}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
             <div>
               <span className="label-caps text-[var(--secondary)] block mb-1">DATE</span>
-              <span className="font-sans text-[16px] leading-[1.6] text-[var(--foreground)] capitalize">
+              <span className="font-sans text-base leading-7 text-[var(--foreground)] capitalize">
                 {dateLabel}
               </span>
             </div>
             <div>
               <span className="label-caps text-[var(--secondary)] block mb-1">HORAIRE</span>
-              <span className="font-sans text-[16px] leading-[1.6] text-[var(--foreground)]">
+              <span className="font-sans text-base leading-7 text-[var(--foreground)]">
                 {timeLabel} ({duration} min)
               </span>
             </div>
@@ -64,9 +64,9 @@ export function CancellationSuccess({ booking }: CancellationSuccessProps) {
         </div>
 
         {/* Email note */}
-        <div className="flex items-center justify-center gap-2 mb-[80px]">
-          <span className="material-symbols-outlined text-[18px] text-[var(--outline)]">mail</span>
-          <p className="font-sans text-[16px] leading-[1.6] text-[var(--outline)] italic">
+        <div className="mb-10 flex items-start justify-center gap-2 sm:items-center md:mb-16">
+          <span className="material-symbols-outlined mt-0.5 text-[18px] text-[var(--outline)] sm:mt-0">mail</span>
+          <p className="font-sans text-sm italic leading-6 text-[var(--outline)] sm:text-base">
             Un email de confirmation d&apos;annulation vous a été envoyé
           </p>
         </div>
@@ -77,8 +77,8 @@ export function CancellationSuccess({ booking }: CancellationSuccessProps) {
         </Button>
 
         {/* Decorative separator */}
-        <div className="mt-[80px] opacity-20">
-          <div className="h-px w-1/4 bg-[var(--secondary)] mx-auto" />
+        <div className="mt-10 opacity-20 md:mt-16">
+          <div className="mx-auto h-px w-1/4 bg-[var(--secondary)]" />
         </div>
       </div>
     </main>
