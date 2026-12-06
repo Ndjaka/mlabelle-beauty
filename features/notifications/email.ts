@@ -1,3 +1,4 @@
+import { buildHairdresserCancellationEmailHtml, type HairdresserCancellationEmailData } from '@/features/notifications/hairdresser-cancellation-template';
 // Email notification functions using Resend
 import { resend } from '@/lib/resend/client';
 import { BOOKING_DEPOSIT_LABEL } from '@/features/booking/deposit';
@@ -95,6 +96,22 @@ export async function sendHairdresserBookingRequestReceived(
   if (error) {
     throw new Error(error.message);
   }
+}
+
+export async function sendHairdresserBookingCancellation(
+  data: HairdresserCancellationEmailData
+): Promise<void> {
+  const recipients = getHairdresserNotificationRecipients();
+  if (recipients.length === 0) return;
+
+  const { error } = await resend.emails.send({
+    from: EMAIL_FROM,
+    to: recipients,
+    subject: `Réservation annulée — ${data.serviceName} le ${data.date} à ${data.slot}`,
+    html: buildHairdresserCancellationEmailHtml(data),
+  });
+
+  if (error) throw new Error(error.message);
 }
 
 export async function sendReviewRequest(data: ReviewRequestEmailData): Promise<void> {

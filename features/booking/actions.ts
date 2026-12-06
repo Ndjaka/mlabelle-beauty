@@ -21,6 +21,7 @@ import {
   sendBookingConfirmation,
   sendBookingRequestReceived,
   sendHairdresserBookingRequestReceived,
+  sendHairdresserBookingCancellation,
 } from '@/features/notifications/email';
 import { BOOKING_DEPOSIT_LABEL } from '@/features/booking/deposit';
 import {
@@ -383,6 +384,20 @@ export async function cancelBookingByToken(
       });
     } catch (emailError) {
       console.error('Failed to send booking cancellation email', emailError);
+    }
+
+    try {
+      const startsAt = new Date(booking.starts_at);
+      await sendHairdresserBookingCancellation({
+        clientName: booking.client_name,
+        clientEmail: booking.client_email,
+        clientPhone: booking.client_phone,
+        serviceName: booking.service.name,
+        date: formatSalonDateLong(startsAt),
+        slot: formatSalonTime(startsAt),
+      });
+    } catch (emailError) {
+      console.error('Failed to send hairdresser cancellation notification', emailError);
     }
 
     return { success: true, booking };
