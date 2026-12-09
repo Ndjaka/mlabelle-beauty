@@ -19,6 +19,7 @@ Single-provider hair salon booking application.
 - Clients book appointments online
 - The hairdresser manages her schedule via a private dashboard
 - Services are organized into admin-managed categories displayed as public catalog filters
+- Portfolio photographs are managed separately from service images, with private drafts and a public gallery.
 
 ## Non-Negotiable Rules
 - **No `any` type** — ever. Use `unknown` and narrow if needed.

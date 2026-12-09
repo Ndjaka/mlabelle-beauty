@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      portfolio_items: {
+        Row: {
+          id: string
+          title: string
+          description: string | null
+          image_path: string
+          service_id: string | null
+          is_published: boolean
+          sort_order: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          description?: string | null
+          image_path: string
+          service_id?: string | null
+          is_published?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          description?: string | null
+          image_path?: string
+          service_id?: string | null
+          is_published?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [{
+          foreignKeyName: "portfolio_items_service_id_fkey"
+          columns: ["service_id"]
+          isOneToOne: false
+          referencedRelation: "services"
+          referencedColumns: ["id"]
+        }]
+      }
       bookings: {
         Row: {
           cancel_token: string
@@ -272,7 +314,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      move_portfolio_item: {
+        Args: { item_id: string; direction: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

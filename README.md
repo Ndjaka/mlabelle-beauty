@@ -36,6 +36,7 @@ Le projet couvre deux usages :
 - Page publique des avis validés.
 - Formulaire public de dépôt d’avis via invitation.
 - PWA client installable.
+- Galerie publique des réalisations avec agrandissement des photos et lien de réservation.
 
 ### Back office
 
@@ -47,6 +48,7 @@ Le projet couvre deux usages :
 - Confirmation et annulation des réservations avec retours visuels.
 - Gestion des prestations.
 - Gestion des catégories.
+- Portfolio : ajout de photos, brouillons, publication, masquage, classement et suppression.
 - Gestion des horaires et jours off.
 - Gestion des avis :
   - création d’invitations ;
@@ -138,7 +140,22 @@ Les migrations couvrent notamment :
 - le tracking des rappels ;
 - les catégories de prestations ;
 - les prix maximums ;
-- les avis et invitations d’avis.
+- les avis et invitations d’avis ;
+- le portfolio et son stockage privé.
+
+### Portfolio
+
+La galerie publique est accessible sur `/portfolio` ; sa gestion se trouve sur `/dashboard/portfolio`.
+Appliquer `015_add_portfolio.sql` avant de déployer le code qui lit la galerie.
+Chaque réalisation comporte une photo, un titre, une description facultative et une prestation facultative.
+Les nouvelles réalisations sont en brouillon par défaut. Les images des prestations et celle de l’accueil restent gérées séparément.
+
+Les photos JPG, PNG ou WebP (5 Mo maximum) sont envoyées directement vers le bucket privé `portfolio-images`.
+Seuls les éléments publiés apparaissent sur la galerie publique ; les URLs d’image sont signées pour une heure.
+Un lien déjà émis peut donc rester utilisable jusqu’à son expiration après un masquage.
+La suppression d’une prestation conserve ses réalisations, mais retire leur association.
+
+Les tests SQL de confidentialité, concurrence et classement sont dans `supabase/tests/portfolio.sql` et doivent être exécutés uniquement sur une base isolée après les migrations.
 
 ## Gestion du rôle admin Supabase
 

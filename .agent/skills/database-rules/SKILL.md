@@ -58,6 +58,18 @@ Keep `time_blocks` private with admin-only RLS. Availability queries use the ser
 
 Migration `014_block_booking_start_times_only.sql` checks only the appointment's Paris local start date/time. An appointment starting before a block may continue through it. The exclusion constraint on `bookings` still prevents full-duration overlap with other active appointments. Do not mix `time_blocks` with booking ranges in application availability checks.
 
+### `portfolio_items`
+
+Migration `015_add_portfolio.sql` adds dedicated realizations: `id`, `title` (1–120 trimmed characters), optional `description` (1,000 characters maximum), `image_path`, optional `service_id` (ON DELETE SET NULL), `is_published` (false by default), identity `sort_order`, `created_at`, and trigger-maintained `updated_at`.
+
+- Public readers can select published rows only. Authenticated admins manage all rows.
+- `portfolio-images` is a private Storage bucket limited to JPEG, PNG and WebP files up to 5 MiB. Object paths are `<item-uuid>/<file-uuid>.<extension>` and uploads are immutable (no overwrite policy).
+- Public Storage SELECT requires a corresponding published realization. Admins can preview drafts. URLs are signed for one hour; an already-issued URL may remain usable until expiry after a photo is hidden.
+- Storage DELETE is allowed only for an admin and an unreferenced object. Mutations save/delete the row before cleaning its old image; uncertain network outcomes must not cause blind file deletion.
+- Validate stored size/MIME through Storage `info` before persisting a supplied path. Verify the path belongs to the target item.
+- The `move_portfolio_item(uuid, text)` RPC is an intentional exception to the general RPC restriction: its advisory lock, row locks and deferred unique sort-order constraint implement atomic swaps. It is invoker-security, admin-only and never disables RLS.
+- Test migration/RLS/order behavior only in an isolated database using `supabase/tests/portfolio.sql`.
+
 ### `bookings`
 | Column | Type | Notes |
 |---|---|---|

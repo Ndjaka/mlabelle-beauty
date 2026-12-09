@@ -7,6 +7,7 @@ type DashboardNavKey =
   | 'services'
   | 'categories'
   | 'reviews'
+  | 'portfolio'
   | 'schedule'
 
 const dashboardNavItems: Array<Omit<DashboardNavItem, 'active'> & { key: DashboardNavKey }> = [
@@ -16,6 +17,7 @@ const dashboardNavItems: Array<Omit<DashboardNavItem, 'active'> & { key: Dashboa
   { key: 'services', label: 'Prestations', href: '/services', icon: 'content_cut' },
   { key: 'categories', label: 'Catégories', href: '/categories', icon: 'category' },
   { key: 'reviews', label: 'Avis', href: '/reviews', icon: 'reviews' },
+  { key: 'portfolio', label: 'Portfolio', href: '/dashboard/portfolio', icon: 'photo_library' },
   { key: 'schedule', label: 'Horaires & jours off', href: '/schedule', icon: 'schedule' },
 ]
 
@@ -42,7 +44,7 @@ export const dashboardQuickActions: DashboardQuickAction[] = [
     label: 'Portfolio',
     description: 'Photos visibles par les clientes.',
     icon: 'photo_library',
-    badge: 'Bientôt',
+    href: '/dashboard/portfolio',
   },
 ]
 

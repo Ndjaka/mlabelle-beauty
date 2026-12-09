@@ -83,6 +83,16 @@ description: Use this skill when creating new files, new folders, new features, 
     └── schedule.ts
 ```
 
+## Portfolio
+
+- `app/(public)/portfolio/page.tsx` displays published realizations; `/dashboard/portfolio` is protected by the dashboard layout.
+- `features/portfolio/queries.ts` reads rows and signs authorized images. Public queries must explicitly filter `is_published = true`, including for an admin browsing the public site.
+- `features/portfolio/storage.ts` uploads directly from the authenticated browser to avoid routing 5 MiB files through Server Actions. `image-mutations.ts` verifies Storage metadata server-side and removes only unreferenced objects.
+- `features/portfolio/actions.ts` authenticates every write. `mutations.ts` whitelists fields and uses `updated_at` as an optimistic concurrency token.
+- Ordering uses the documented `move_portfolio_item` RPC because swapping adjacent positions must be atomic, including across pagination boundaries. The RPC keeps RLS and verifies the admin role.
+- Portfolio UI uses a shared native dialog for focus containment, Escape handling and image enlargement. Private signed photographs use `next/image` with `unoptimized` so auth-sensitive images are not stored in the shared image optimizer cache.
+- The homepage hero continues to use service photographs through `getHomeHeroService`; the portfolio uses its own published records.
+
 ## Layer Responsibilities
 
 ### `app/` — Routing only
