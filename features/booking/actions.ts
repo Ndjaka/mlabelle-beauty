@@ -23,6 +23,7 @@ import {
   sendHairdresserBookingRequestReceived,
   sendHairdresserBookingCancellation,
 } from '@/features/notifications/email';
+import { getTimeBlocksForDate } from '@/features/schedule/time-block-queries';
 import { BOOKING_DEPOSIT_LABEL } from '@/features/booking/deposit';
 import {
   formatSalonDateLong,
@@ -77,16 +78,17 @@ export async function bookAppointment(data: CreateBookingInput): Promise<Booking
 
   // 3. Re-verify availability server-side (race condition protection)
   const dayOfWeek = getSalonDayOfWeek(data.starts_at);
-  const [scheduleRule, existingBookings, daysOff] = await Promise.all([
+  const [scheduleRule, existingBookings, daysOff, timeBlocks] = await Promise.all([
     getScheduleRule(dayOfWeek),
     getBookingsForDate(data.starts_at),
     getDaysOff(),
+    getTimeBlocksForDate(data.starts_at),
   ]);
 
   const availableSlots = getAvailableSlots(
     data.starts_at,
     scheduleRule,
-    existingBookings,
+    [...existingBookings, ...timeBlocks],
     service.duration_minutes,
     daysOff
   );
@@ -262,15 +264,16 @@ export async function createBookingByAdmin(data: CreateBookingInput): Promise<Bo
   }
 
   const dayOfWeek = getSalonDayOfWeek(data.starts_at);
-  const [scheduleRule, existingBookings, daysOff] = await Promise.all([
+  const [scheduleRule, existingBookings, daysOff, timeBlocks] = await Promise.all([
     getScheduleRule(dayOfWeek),
     getBookingsForDate(data.starts_at),
     getDaysOff(),
+    getTimeBlocksForDate(data.starts_at),
   ]);
   const availableSlots = getAvailableSlots(
     data.starts_at,
     scheduleRule,
-    existingBookings,
+    [...existingBookings, ...timeBlocks],
     service.duration_minutes,
     daysOff
   );
@@ -339,16 +342,17 @@ export async function getSlotsForDate(
   }
 
   const dayOfWeek = getSalonDayOfWeek(date);
-  const [scheduleRule, existingBookings, daysOff] = await Promise.all([
+  const [scheduleRule, existingBookings, daysOff, timeBlocks] = await Promise.all([
     getScheduleRule(dayOfWeek),
     getBookingsForDate(date),
     getDaysOff(),
+    getTimeBlocksForDate(date),
   ]);
 
   const available = getAvailableSlots(
     date,
     scheduleRule,
-    existingBookings,
+    [...existingBookings, ...timeBlocks],
     service.duration_minutes,
     daysOff
   );

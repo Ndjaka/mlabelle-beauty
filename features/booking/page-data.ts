@@ -1,3 +1,4 @@
+import { getTimeBlocksForDate } from '@/features/schedule/time-block-queries';
 import type { Service } from '@/types/service';
 import { getAvailableSlots, groupSlotsByPeriod } from '@/features/booking/utils';
 import {
@@ -68,14 +69,15 @@ async function getGroupedSlotsForService(
   serviceDurationMinutes: number
 ): Promise<{ morning: string[]; afternoon: string[] }> {
   const dayOfWeek = getSalonDayOfWeek(date);
-  const [scheduleRule, bookings, daysOff] = await Promise.all([
+  const [scheduleRule, bookings, daysOff, timeBlocks] = await Promise.all([
     getScheduleRule(dayOfWeek),
     getBookingsForDate(date),
     getDaysOff(),
+    getTimeBlocksForDate(date),
   ]);
 
   return groupSlotsByPeriod(
-    getAvailableSlots(date, scheduleRule, bookings, serviceDurationMinutes, daysOff)
+    getAvailableSlots(date, scheduleRule, [...bookings, ...timeBlocks], serviceDurationMinutes, daysOff)
   );
 }
 

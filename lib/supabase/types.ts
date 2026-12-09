@@ -94,6 +94,36 @@ export type Database = {
         }
         Relationships: []
       }
+      time_blocks: {
+        Row: {
+          id: string
+          start_date: string
+          end_date: string
+          start_time: string
+          end_time: string
+          reason: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          start_date: string
+          end_date: string
+          start_time: string
+          end_time: string
+          reason?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          start_date?: string
+          end_date?: string
+          start_time?: string
+          end_time?: string
+          reason?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           booking_id: string | null

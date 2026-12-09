@@ -45,6 +45,17 @@ description: Use this skill when writing any code that interacts with Supabase o
 | `date` | `date` | Specific closed date |
 | `reason` | `text` | Optional label |
 
+### `time_blocks`
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | Primary key |
+| `start_date`, `end_date` | `date` | Inclusive period; equal for a single date |
+| `start_time`, `end_time` | `time` | Daily Paris local hours; start strictly before end, minute precision |
+| `reason` | `text` | Private optional label, maximum 300 characters |
+| `created_at` | `timestamptz` | Default `now()` |
+
+Keep `time_blocks` private with admin-only RLS. Availability queries use the service-role client to select only dates and times, never the reason. Keep the migration's shared advisory lock in both closure-write and booking-check triggers to protect concurrent inserts. Existing booked appointments may still be confirmed or cancelled.
+
 ### `bookings`
 | Column | Type | Notes |
 |---|---|---|
@@ -118,6 +129,7 @@ import { createBrowserClient } from '@/lib/supabase/client'
 `createServiceRoleClient` from `@/lib/supabase/service-role` is server-only and bypasses RLS.
 Use it sparingly, only inside `/features`, for trusted internal operations that must not be publicly readable:
 - computing slot availability from private booking times
+- computing partial-closure availability from `time_blocks` without exposing private reasons
 - reading a booking after verifying `booking_id + cancel_token`
 - cancelling a booking after verifying `cancel_token`
 - reading and writing a review invitation after verifying `booking_id + review_token`
@@ -134,6 +146,7 @@ Never import the service role client into Client Components, public UI component
 - **`reviews`**: Public SELECT only for published reviews. INSERT/UPDATE/DELETE restricted to an authenticated admin.
 - **`schedule_rules`**: Public SELECT. INSERT/UPDATE/DELETE restricted to authenticated user.
 - **`days_off`**: Public SELECT. INSERT/UPDATE/DELETE restricted to authenticated user.
+- **`time_blocks`**: SELECT/INSERT/UPDATE/DELETE restricted to an authenticated admin; trusted availability reads use service role and omit the private reason.
 
 > Always enable RLS on every table. Never disable it.
 

@@ -9,14 +9,17 @@ import { formatDashboardDateLabel } from '@/features/dashboard/utils'
 import { ScheduleWeek } from '@/components/ui/dashboard/schedule/schedule-week'
 import { DaysOffList } from '@/components/ui/dashboard/schedule/days-off-list'
 import { AddDayOffForm } from '@/components/ui/dashboard/schedule/add-day-off-form'
-import type { DayOff, ScheduleRule } from '@/types/schedule'
+import { AddTimeBlockForm } from '@/components/ui/dashboard/schedule/add-time-block-form'
+import { TimeBlocksList } from '@/components/ui/dashboard/schedule/time-blocks-list'
+import type { DayOff, ScheduleRule, TimeBlockWithConflicts } from '@/types/schedule'
 
 type SchedulePageProps = {
   rules: ScheduleRule[]
   daysOff: DayOff[]
+  timeBlocks: TimeBlockWithConflicts[]
 }
 
-export function SchedulePage({ rules, daysOff }: SchedulePageProps) {
+export function SchedulePage({ rules, daysOff, timeBlocks }: SchedulePageProps) {
   return (
     <DashboardShell
       dateLabel={formatDashboardDateLabel(new Date())}
@@ -31,7 +34,7 @@ export function SchedulePage({ rules, daysOff }: SchedulePageProps) {
               Horaires & Congés
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground/65 md:text-base">
-              Gérez vos heures d&apos;ouverture hebdomadaires et planifiez vos jours de fermeture exceptionnels.
+              Gérez vos heures d&apos;ouverture, vos jours de fermeture et vos indisponibilités sur une partie de la journée.
             </p>
           </div>
         </section>
@@ -54,6 +57,14 @@ export function SchedulePage({ rules, daysOff }: SchedulePageProps) {
             </div>
           </section>
         </div>
+
+        <section id="time-blocks" className="scroll-mt-28 space-y-5">
+          <h2 className="font-serif text-2xl text-foreground">Plages horaires bloquées</h2>
+          <div className="grid gap-5 border border-outline-variant bg-surface-container-low p-5 md:p-6 xl:grid-cols-2">
+            <AddTimeBlockForm />
+            <TimeBlocksList blocks={timeBlocks} />
+          </div>
+        </section>
       </div>
     </DashboardShell>
   )

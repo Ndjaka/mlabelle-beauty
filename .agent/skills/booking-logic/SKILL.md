@@ -12,6 +12,16 @@ A slot is **available** if and only if ALL of the following are true:
 3. The slot start time is ≥ `open_time`
 4. The slot end time (start + service duration) is ≤ `close_time`
 5. The slot does not overlap any existing `confirmed` or `pending` booking
+6. The slot does not overlap a daily closure in `time_blocks`
+
+## Partial Closures
+
+- Store one `time_blocks` row for a single date or an inclusive date range, with the same daily start/end times in `Europe/Paris`. Do not treat a multi-day period as one continuous closure overnight.
+- Load closures with `features/schedule/time-block-queries.ts` and combine their `TimeRange` values with existing bookings before calling `getAvailableSlots`. Apply this in public page data, slot refresh, client booking creation and admin booking creation.
+- Keep `[start, end)` boundaries: a service ending exactly at closure start or starting at closure end is allowed; any overlap of the full service duration is blocked.
+- Preserve existing appointments and their deposit confirmation when a closure is added. Show future/in-progress conflicts in the schedule dashboard; never auto-cancel appointments.
+- Migration `013_add_time_blocks.sql` also guards new/rescheduled bookings in PostgreSQL with SQLSTATE `23P01`, matching existing unavailable-slot handling. Its triggers serialize closure writes and booking validation with the same transaction advisory lock.
+- Run `supabase/tests/time-blocks.sql` only against an isolated database after migrations. It checks boundaries, recurring periods, existing appointments and RLS.
 
 ---
 
