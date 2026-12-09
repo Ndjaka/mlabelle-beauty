@@ -88,9 +88,10 @@ export async function bookAppointment(data: CreateBookingInput): Promise<Booking
   const availableSlots = getAvailableSlots(
     data.starts_at,
     scheduleRule,
-    [...existingBookings, ...timeBlocks],
+    existingBookings,
     service.duration_minutes,
-    daysOff
+    daysOff,
+    timeBlocks
   );
 
   // Check that the requested slot is available
@@ -273,9 +274,10 @@ export async function createBookingByAdmin(data: CreateBookingInput): Promise<Bo
   const availableSlots = getAvailableSlots(
     data.starts_at,
     scheduleRule,
-    [...existingBookings, ...timeBlocks],
+    existingBookings,
     service.duration_minutes,
-    daysOff
+    daysOff,
+    timeBlocks
   );
   const requestedTime = formatBookingTime(data.starts_at);
 
@@ -352,9 +354,10 @@ export async function getSlotsForDate(
   const available = getAvailableSlots(
     date,
     scheduleRule,
-    [...existingBookings, ...timeBlocks],
+    existingBookings,
     service.duration_minutes,
-    daysOff
+    daysOff,
+    timeBlocks
   );
 
   return groupSlotsByPeriod(available);

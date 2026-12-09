@@ -50,10 +50,10 @@ export function isOverlapping(a: TimeRange, b: TimeRange): boolean {
 }
 
 /**
- * Combines a date and a "HH:MM" time string into a Date object.
+ * Combines a date and a time string (including PostgreSQL seconds) at minute precision.
  */
 export function parseTimeToDate(date: Date, time: string): Date {
-  return buildSalonDateTimeFromSlot(formatSalonDateKey(date), time) ?? new Date(Number.NaN);
+  return buildSalonDateTimeFromSlot(formatSalonDateKey(date), time.slice(0, 5)) ?? new Date(Number.NaN);
 }
 
 /**
@@ -92,6 +92,7 @@ export function getAvailableSlots(
   existingBookings: TimeRange[],
   serviceDurationMinutes: number,
   daysOff: DayOff[],
+  timeBlocks: TimeRange[] = [],
   now: Date = new Date()
 ): string[] {
   // 1. Check day off
@@ -99,6 +100,9 @@ export function getAvailableSlots(
 
   // 2. Check schedule rule exists and is active
   if (!scheduleRule || !scheduleRule.is_active) return [];
+
+  const closingTime = parseTimeToDate(date, scheduleRule.close_time);
+  if (Number.isNaN(closingTime.getTime())) return [];
 
   // 3. Generate all possible slots
   const slots = generateTimeSlots(
@@ -116,8 +120,10 @@ export function getAvailableSlots(
     if (slotStart <= now) return false;
 
     // Must end before or at closing time
-    const closingTime = parseTimeToDate(date, scheduleRule.close_time);
     if (slotEnd > closingTime) return false;
+
+    // Time blocks restrict departure times, independently of service duration.
+    if (timeBlocks.some((block) => slotStart >= block.start && slotStart < block.end)) return false;
 
     // Must not overlap existing bookings
     return !existingBookings.some((booking) =>

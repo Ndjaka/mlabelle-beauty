@@ -50,11 +50,13 @@ description: Use this skill when writing any code that interacts with Supabase o
 |---|---|---|
 | `id` | `uuid` | Primary key |
 | `start_date`, `end_date` | `date` | Inclusive period; equal for a single date |
-| `start_time`, `end_time` | `time` | Daily Paris local hours; start strictly before end, minute precision |
+| `start_time`, `end_time` | `time` | Daily blocked booking starts in Paris time; start inclusive, end exclusive, minute precision |
 | `reason` | `text` | Private optional label, maximum 300 characters |
 | `created_at` | `timestamptz` | Default `now()` |
 
 Keep `time_blocks` private with admin-only RLS. Availability queries use the service-role client to select only dates and times, never the reason. Keep the migration's shared advisory lock in both closure-write and booking-check triggers to protect concurrent inserts. Existing booked appointments may still be confirmed or cancelled.
+
+Migration `014_block_booking_start_times_only.sql` checks only the appointment's Paris local start date/time. An appointment starting before a block may continue through it. The exclusion constraint on `bookings` still prevents full-duration overlap with other active appointments. Do not mix `time_blocks` with booking ranges in application availability checks.
 
 ### `bookings`
 | Column | Type | Notes |

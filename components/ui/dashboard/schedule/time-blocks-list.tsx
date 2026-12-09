@@ -53,7 +53,7 @@ export function TimeBlocksList({ blocks }: TimeBlocksListProps) {
           </div>
           {block.conflictCount > 0 && (
             <div role="status" className="border-l-2 border-amber-600 bg-amber-50 p-3 text-sm text-amber-950">
-              <p>{block.conflictCount} rendez-vous en cours ou à venir {block.conflictCount === 1 ? 'chevauche' : 'chevauchent'} ce blocage. Aucune annulation automatique : contactez les clients si nécessaire.</p>
+              <p>{block.conflictCount} rendez-vous en cours ou à venir {block.conflictCount === 1 ? 'commence' : 'commencent'} dans cette plage bloquée. Aucune annulation automatique : contactez les clients si nécessaire.</p>
               <Button href="/reservations" variant="ghost" size="sm" className="mt-1">Voir les réservations</Button>
             </div>
           )}

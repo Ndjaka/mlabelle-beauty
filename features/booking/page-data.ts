@@ -77,7 +77,7 @@ async function getGroupedSlotsForService(
   ]);
 
   return groupSlotsByPeriod(
-    getAvailableSlots(date, scheduleRule, [...bookings, ...timeBlocks], serviceDurationMinutes, daysOff)
+    getAvailableSlots(date, scheduleRule, bookings, serviceDurationMinutes, daysOff, timeBlocks)
   );
 }
 

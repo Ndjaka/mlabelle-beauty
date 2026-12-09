@@ -50,8 +50,9 @@ export function AddTimeBlockForm() {
     <form onSubmit={handleSubmit} className="space-y-4 rounded-md border border-outline-variant/30 bg-white p-4 shadow-sm">
       <h3 className="text-sm font-semibold text-foreground">Bloquer une plage horaire</h3>
       <p className="text-sm text-foreground/65">
-        Les mêmes heures seront bloquées chaque jour de la période, dates incluses (heure de Paris).
-        Les rendez-vous existants restent conservés et seront signalés ci-dessous.
+        Seuls les départs compris entre l’heure de début incluse et l’heure de fin exclue sont bloqués,
+        chaque jour de la période, dates incluses (heure de Paris). Une prestation commencée avant
+        peut continuer pendant cette plage. Les rendez-vous existants restent conservés.
       </p>
       <fieldset disabled={isPending} className="space-y-3 disabled:opacity-50">
         <div>

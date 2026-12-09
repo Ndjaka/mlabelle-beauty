@@ -4,7 +4,6 @@ import {
   buildSalonDateTimeFromSlot,
   formatSalonDateKey,
   formatSalonDateLong,
-  getSalonDayRange,
   parseSalonDateKey,
 } from '@/features/booking/salon-time';
 
@@ -54,18 +53,8 @@ export function countTimeBlockConflicts(block: TimeBlockPeriod, bookings: Bookin
   return bookings.filter((booking) => {
     if (booking.status !== 'pending' && booking.status !== 'confirmed') return false;
     const start = new Date(booking.starts_at);
-    const end = new Date(booking.ends_at);
-    let dateKey = formatSalonDateKey(start);
-    const lastDateKey = formatSalonDateKey(end);
-    // Include overnight appointments while counting each booking only once.
-    while (dateKey <= lastDateKey && dateKey <= block.end_date) {
-      const range = getTimeBlockRange(block, dateKey);
-      if (range && start < range.end && range.start < end) return true;
-      const day = parseSalonDateKey(dateKey);
-      if (!day) return false;
-      dateKey = formatSalonDateKey(getSalonDayRange(day).end);
-    }
-    return false;
+    const range = getTimeBlockRange(block, formatSalonDateKey(start));
+    return range !== null && start >= range.start && start < range.end;
   }).length;
 }
 

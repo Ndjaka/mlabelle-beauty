@@ -134,6 +134,11 @@ describe('parseTimeToDate', () => {
     expect(formatSalonTime(result)).toBe('09:30');
     expect(result.getSeconds()).toBe(0);
   });
+
+  it('accepte les horaires PostgreSQL contenant des secondes', () => {
+    const date = parseSalonDateKey('2025-08-01') as Date;
+    expect(parseTimeToDate(date, '09:30:00')).toEqual(parseTimeToDate(date, '09:30'));
+  });
 });
 
 // --- generateTimeSlots ---
@@ -166,29 +171,35 @@ describe('getAvailableSlots', () => {
 
   it('retourne [] si jour off', () => {
     const daysOff: DayOff[] = [{ id: '1', date: '2025-08-04' }];
-    const slots = getAvailableSlots(date, scheduleRule, [], 30, daysOff, referenceNow);
+    const slots = getAvailableSlots(date, scheduleRule, [], 30, daysOff, [], referenceNow);
     expect(slots).toEqual([]);
   });
 
   it('retourne [] si scheduleRule est null', () => {
-    const slots = getAvailableSlots(date, null, [], 30, [], referenceNow);
+    const slots = getAvailableSlots(date, null, [], 30, [], [], referenceNow);
     expect(slots).toEqual([]);
   });
 
   it('retourne [] si scheduleRule inactive', () => {
     const inactiveRule = { ...scheduleRule, is_active: false };
-    const slots = getAvailableSlots(date, inactiveRule, [], 30, [], referenceNow);
+    const slots = getAvailableSlots(date, inactiveRule, [], 30, [], [], referenceNow);
     expect(slots).toEqual([]);
   });
 
   it('exclut les creneaux dont ends_at depasse close_time', () => {
     // Service de 30min, fermeture a 10:00
     // 09:00 → 09:30 OK, 09:15 → 09:45 OK, 09:30 → 10:00 OK (<=), 09:45 → 10:15 exclu
-    const slots = getAvailableSlots(date, scheduleRule, [], 30, [], referenceNow);
+    const slots = getAvailableSlots(date, scheduleRule, [], 30, [], [], referenceNow);
     expect(slots).toContain('09:00');
     expect(slots).toContain('09:15');
     expect(slots).toContain('09:30');
     expect(slots).not.toContain('09:45');
+  });
+
+  it('respecte aussi la fermeture avec les horaires PostgreSQL', () => {
+    const databaseRule = { ...scheduleRule, open_time: '09:00:00', close_time: '10:00:00' };
+    const slots = getAvailableSlots(date, databaseRule, [], 30, [], [], referenceNow);
+    expect(slots).toEqual(['09:00', '09:15', '09:30']);
   });
 
   it('exclut les creneaux qui chevauchent une reservation existante', () => {
@@ -199,7 +210,7 @@ describe('getAvailableSlots', () => {
       },
     ];
     // Service de 15min: 09:00 et 09:15 overlappent la reservation 09:00-09:30
-    const slots = getAvailableSlots(date, scheduleRule, existingBookings, 15, [], referenceNow);
+    const slots = getAvailableSlots(date, scheduleRule, existingBookings, 15, [], [], referenceNow);
     expect(slots).not.toContain('09:00');
     expect(slots).not.toContain('09:15');
     expect(slots).toContain('09:30');
@@ -213,13 +224,13 @@ describe('getAvailableSlots', () => {
       },
     ];
     // Service de 30min, creneau 09:30 → finit a 10:00, pas d overlap avec 09:00-09:30
-    const slots = getAvailableSlots(date, scheduleRule, existingBookings, 30, [], referenceNow);
+    const slots = getAvailableSlots(date, scheduleRule, existingBookings, 30, [], [], referenceNow);
     expect(slots).toContain('09:30');
   });
 
   it('retourne les creneaux valides correctement', () => {
     // Service de 15min, pas de reservations, ouvert 09:00-10:00
-    const slots = getAvailableSlots(date, scheduleRule, [], 15, [], referenceNow);
+    const slots = getAvailableSlots(date, scheduleRule, [], 15, [], [], referenceNow);
     expect(slots).toEqual(['09:00', '09:15', '09:30', '09:45']);
   });
 
@@ -231,7 +242,7 @@ describe('getAvailableSlots', () => {
       },
     ];
 
-    const slots = getAvailableSlots(date, scheduleRule, existingBookings, 15, [], referenceNow);
+    const slots = getAvailableSlots(date, scheduleRule, existingBookings, 15, [], [], referenceNow);
 
     expect(slots).not.toContain('09:00');
     expect(slots).not.toContain('09:15');
@@ -243,7 +254,7 @@ describe('getAvailableSlots', () => {
     const today = parseSalonDateKey('2025-08-04') as Date;
     const now = buildSalonDateTimeFromSlot('2025-08-04', '09:30') as Date;
 
-    const slots = getAvailableSlots(today, scheduleRule, [], 15, [], now);
+    const slots = getAvailableSlots(today, scheduleRule, [], 15, [], [], now);
 
     expect(slots).not.toContain('09:00');
     expect(slots).not.toContain('09:15');
@@ -255,7 +266,7 @@ describe('getAvailableSlots', () => {
     const futureDate = parseSalonDateKey('2025-08-04') as Date;
     const now = buildSalonDateTimeFromSlot('2025-08-03', '21:00') as Date;
 
-    const slots = getAvailableSlots(futureDate, scheduleRule, [], 15, [], now);
+    const slots = getAvailableSlots(futureDate, scheduleRule, [], 15, [], [], now);
 
     expect(slots).toEqual(['09:00', '09:15', '09:30', '09:45']);
   });
