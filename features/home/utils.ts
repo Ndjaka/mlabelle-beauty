@@ -8,21 +8,6 @@ export function getHomeFeaturedServices(
   return services.filter(isPublicCatalogService).slice(0, limit)
 }
 
-export function getHomePortfolioServices(
-  services: Service[],
-  limit = 6
-): Service[] {
-  const imageUrls = new Set<string>()
-
-  return services.filter((service) => {
-    if (!isPublicCatalogService(service)) return false
-
-    const imageUrl = service.image_url?.trim()
-    if (!imageUrl || imageUrls.has(imageUrl) || imageUrls.size >= limit) {
-      return false
-    }
-
-    imageUrls.add(imageUrl)
-    return true
-  })
+export function getHomeHeroService(services: Service[]): Service | null {
+  return services.find((service) => isPublicCatalogService(service) && !!service.image_url?.trim()) ?? null
 }

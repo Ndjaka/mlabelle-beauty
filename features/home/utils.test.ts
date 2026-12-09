@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   getHomeFeaturedServices,
-  getHomePortfolioServices,
+  getHomeHeroService,
 } from '@/features/home/utils'
 import type { Service } from '@/types/service'
 
@@ -23,6 +23,10 @@ function createService(id: string, imageUrl: string | null = null): Service {
 }
 
 describe('home utils', () => {
+  it('uses the default hero image when no service photograph exists', () => {
+    expect(getHomeHeroService([createService('without-image')])).toBeNull()
+  })
+
   it('limits featured services while preserving their order', () => {
     const services = [createService('one'), createService('two'), createService('three')]
 
@@ -42,7 +46,7 @@ describe('home utils', () => {
     expect(getHomeFeaturedServices([uncategorizedService])).toEqual([])
   })
 
-  it('keeps unique service images for the portfolio', () => {
+  it('keeps the existing first public service photo as the hero image', () => {
     const services = [
       createService('one', 'https://example.com/one.jpg'),
       createService('duplicate', 'https://example.com/one.jpg'),
@@ -50,9 +54,6 @@ describe('home utils', () => {
       createService('two', 'https://example.com/two.jpg'),
     ]
 
-    expect(getHomePortfolioServices(services).map((service) => service.id)).toEqual([
-      'one',
-      'two',
-    ])
+    expect(getHomeHeroService(services)?.id).toBe('one')
   })
 })

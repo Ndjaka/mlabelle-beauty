@@ -11,11 +11,11 @@ type HomeLandingProps = HomePageData
 
 export function HomeLanding({
   featuredServices,
-  portfolioServices,
+  portfolioItems,
+  heroService,
   reviews,
   today,
 }: HomeLandingProps) {
-  const heroService = portfolioServices[0]
 
   return (
     <main className="flex-grow overflow-hidden">
@@ -25,7 +25,7 @@ export function HomeLanding({
       />
       <HomeAbout />
       <HomeFeaturedServices services={featuredServices} today={today} />
-      <HomePortfolio services={portfolioServices} today={today} />
+      <HomePortfolio items={portfolioItems} today={today} />
       <HomeReviews reviews={reviews} />
       <HomeProcess />
       <HomeFinalCta />

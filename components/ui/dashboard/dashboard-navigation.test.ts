@@ -16,6 +16,7 @@ describe('dashboard navigation', () => {
       '/services',
       '/categories',
       '/reviews',
+      '/dashboard/portfolio',
       '/schedule',
     ])
   })
@@ -32,8 +33,8 @@ describe('dashboard navigation', () => {
       { label: 'Prestations', href: '/services' },
       { label: 'Horaires', href: '/schedule#opening-hours' },
       { label: 'Jour off', href: '/schedule#days-off' },
-      { label: 'Portfolio', badge: 'Bientôt' },
+      { label: 'Portfolio', href: '/dashboard/portfolio' },
     ])
-    expect(dashboardQuickActions.at(-1)?.href).toBeUndefined()
+    expect(dashboardQuickActions.at(-1)?.badge).toBeUndefined()
   })
 })
